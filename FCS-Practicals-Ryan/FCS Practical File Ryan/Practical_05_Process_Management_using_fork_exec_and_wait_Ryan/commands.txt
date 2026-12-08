@@ -1,0 +1,9 @@
+Reference commands/procedures from the practical file. Run individually in an appropriate lab environment; review before execution.
+
+ls; gcc fork1.c -o fork1; ./fork1
+
+gcc wait1.c -o wait1; ./wait1
+
+gcc exec1.c -o exec1; ./exec1
+
+ps -f; ps -o pid,ppid,stat,cmd

@@ -1,0 +1,7 @@
+Reference commands/procedures from the practical file. Run individually in an appropriate lab environment; review before execution.
+
+IaaS: Amazon EC2, Google Compute Engine, Azure Virtual Machines; PaaS: Google App Engine, Heroku, Azure App Service; SaaS: Gmail, Google Docs, Microsoft 365, Dropbox
+
+Public cloud; Private cloud; Hybrid cloud; Community cloud
+
+Gmail / Google Docs: SaaS; Google App Engine: PaaS; Amazon EC2 instance: IaaS; Dropbox / Google Drive: SaaS; Heroku: PaaS

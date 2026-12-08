@@ -1,0 +1,97 @@
+Program 2:
+
+Title of program: Basic Linux Commands: Navigation, File Manipulation and Viewing
+
+Aim: To learn the basic commands of the Linux operating system for navigation (ls, cd), file manipulation (cp, mv, rm) and file viewing (cat, less), and the commands whereis and whatis, along with their options.
+
+1. Navigation Commands
+
+pwd
+
+It prints the full path of the current working directory.
+
+ls
+
+It lists the names of files and folders in the current directory. Some useful options are:
+
+• ls -l : long listing, showing permissions, owner, size and date.
+
+• ls -a : shows all files including hidden files (names starting with a dot).
+
+• ls -lh : sizes in human-readable form (K, M, G).
+
+• ls -R : lists the sub-directories recursively.
+
+cd
+
+It changes the current directory. The folders Documents, Downloads and Practical were created in a folder named “lab” and the files notes.txt and data.txt (30 lines) were created in it.
+
+Command syntax / procedure:
+
+pwd; ls; ls -l; ls -a; ls -lh; ls -R
+
+2. File Manipulation Commands
+
+cp source destination
+
+It copies a file. The option -v shows what is being done and -r is used to copy a whole directory with its contents.
+
+mv source destination
+
+It moves a file to another directory, or renames it if the destination is a new name in the same directory.
+
+rm file
+
+It removes a file. The option -v shows the removal, -i asks for confirmation and -r removes directories with their contents. (rmdir removes only empty directories.)
+
+In the example below, notes.txt was copied, the copy was moved into the Documents folder, the folder Practical was copied as Backup using -r, and data.txt was renamed to data_old.txt using mv.
+
+Command syntax / procedure:
+
+cp notes.txt notes_copy.txt; cp -v notes.txt Practical/; cp -r Practical Backup; mv notes_copy.txt Documents/; mv -v data.txt data_old.txt; ls; ls Documents Backup
+
+3. File Viewing Commands
+
+cat file
+
+It displays the contents of a file on the terminal. The option -n numbers the lines.
+
+head / tail
+
+head shows the first 10 lines of a file and tail shows the last 10 lines. The option -n sets the number of lines.
+
+wc -l file
+
+It counts the number of lines in a file.
+
+Command syntax / procedure:
+
+cat notes.txt; cat -n notes.txt; head -n 5 data_old.txt; tail -n 3 data_old.txt; wc -l data_old.txt
+
+less file
+
+It is used to view large files one screen at a time. Press Space to go to the next page, b to go back, /text to search, and q to quit. Below is the screen of less for the file data_old.txt:
+
+Command syntax / procedure:
+
+less data_old.txt
+
+Now the files and folders created for the demonstration are removed. The command rm -v removes the file, rmdir removes the empty folder “Practical” and rm -r removes the folder Backup with its contents.
+
+Command syntax / procedure:
+
+rm -v Practical/notes.txt; rmdir Practical; rm -r Backup; ls
+
+4. whereis and whatis
+
+whereis command
+
+It shows the location of the binary, source and manual page files of a command.
+
+whatis command
+
+It displays a one-line description of a command from its manual page.
+
+Command syntax / procedure:
+
+whereis ls; whereis cp; whatis ls cat cp

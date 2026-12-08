@@ -1,0 +1,11 @@
+Reference commands/procedures from the practical file. Run individually in an appropriate lab environment; review before execution.
+
+free; free -h; free -m; grep -E 'MemTotal|MemFree|MemAvailable|SwapTotal' /proc/meminfo
+
+vmstat; vmstat 1 4; vmstat -s | head -n 6
+
+gcc malloc1.c -o malloc1; ./malloc1
+
+gcc sbrk1.c -o sbrk1; ./sbrk1
+
+ps -eo pid,vsz,rss,comm --sort=-rss | head -n 6; cat /proc/self/status | grep -E "VmSize|VmRSS"

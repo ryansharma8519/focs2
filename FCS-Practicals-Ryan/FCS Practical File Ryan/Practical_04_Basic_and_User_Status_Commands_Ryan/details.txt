@@ -1,0 +1,105 @@
+Program 4:
+
+Title of program: Basic and User Status Commands
+
+Aim: To execute the basic and user status commands: su, sudo, man, help, history, who, whoami, id, uname, uptime, free, tty, cal, date, hostname, reboot and clear.
+
+1. User and System Information
+
+whoami
+
+It prints the name of the user currently logged in.
+
+id
+
+It shows the user ID (uid), group ID (gid) and the groups of the user.
+
+hostname
+
+It displays the name of the computer.
+
+uname
+
+It prints system information. uname -r shows the kernel release and uname -a shows all the information.
+
+date
+
+It shows the current date and time. A format can be given, for example date +"%d-%m-%Y".
+
+uptime
+
+It shows how long the system has been running, the number of users and the load average of the last 1, 5 and 15 minutes.
+
+free -h
+
+It shows the used and free memory in human-readable form.
+
+Command syntax / procedure:
+
+whoami; id; hostname; uname; uname -a; date; uptime; free -h
+
+Command syntax / procedure:
+
+hostname; uname -r; date +"%d-%m-%Y %H:%M:%S"; date +%A
+
+2. who, tty, cal and history
+
+who
+
+It shows the users who are currently logged in, with the terminal and login time.
+
+tty
+
+It prints the file name of the terminal connected to the standard input.
+
+cal
+
+It displays the calendar of the current month. cal -y shows the whole year.
+
+Command syntax / procedure:
+
+who; tty; cal
+
+history
+
+It lists the commands that were typed earlier. A command can be run again with !number, for example !3. The history is kept in the file ~/.bash_history.
+
+help
+
+It displays help for the built-in shell commands, for example help pwd.
+
+Command syntax / procedure:
+
+help pwd | head -n 5; history | tail -n 6
+
+3. man, su and sudo
+
+man command
+
+It opens the manual page of a command (press q to quit). It is divided into NAME, SYNOPSIS, DESCRIPTION and so on.
+
+sudo command
+
+It runs a command with the privileges of the superuser (root), after asking for the password of the current user. The password is not displayed while typing.
+
+su username
+
+It switches to another user. The command “su -” or “sudo -i” gives a root shell with the root’s environment. Typing exit returns to the previous user.
+
+Command syntax / procedure:
+
+man date | head -n 12; sudo whoami
+
+4. reboot and clear
+
+clear
+
+It clears the terminal screen (the shortcut is Ctrl+L).
+
+reboot
+
+It restarts the computer. It needs administrative rights, so it is used as sudo reboot. The command sudo poweroff (or shutdown now) is used to turn the system off.
+
+Command syntax / procedure:
+
+clear; sudo reboot

@@ -1,0 +1,59 @@
+Program 3:
+
+Title of program: Directory-Oriented Commands: cd, pwd, mkdir, rmdir
+
+Aim: To execute the directory-oriented commands cd, pwd, mkdir and rmdir along with their options.
+
+1. pwd and mkdir
+
+pwd
+
+It prints the present working directory. When the terminal is opened, it is the home directory /home/ryan, shown as “~” in the prompt.
+
+mkdir name
+
+It creates a new directory. Options used:
+
+• -v (verbose): prints a message for every directory created.
+
+• -p (parents): creates the parent directories also if they do not exist.
+
+• -m mode: sets the permissions of the new directory, for example -m 700.
+
+Here, the directory “Project” was created with the sub-directories src and docs, and then the nested path Project/src/main/utils was created in one go using -p. The structure is shown using ls -R.
+
+Command syntax / procedure:
+
+pwd; mkdir Project; mkdir -v Project/src Project/docs; mkdir -p Project/src/main/utils; ls -R Project
+
+2. cd
+
+The command cd changes the directory. Special forms of cd are:
+
+• cd .. : moves one level up to the parent directory.
+
+• cd - : returns to the previous directory (and prints its path).
+
+• cd / : goes to the root directory.
+
+• cd ~ or only cd : goes to the home directory.
+
+Command syntax / procedure:
+
+cd Project; pwd; cd src/main; pwd; cd ..; pwd; cd -; cd /; pwd; cd ~; pwd
+
+3. rmdir
+
+rmdir name
+
+It removes an empty directory. If the directory has files in it, rmdir gives an error. Options used:
+
+• -v : prints a message for every directory removed.
+
+• -p : removes the directory and its empty parent directories.
+
+In the example below, a directory “secret” was created with permissions 700 (rwx------), checked with ls -ld, and then removed. Removing “Project” failed with the error “Directory not empty”. After removing docs, the command rmdir -pv removed utils, main, src and finally Project, because they all became empty.
+
+Command syntax / procedure:
+
+mkdir -m 700 secret; ls -ld secret Project; rmdir -v secret; rmdir Project; rmdir -v Project/docs; rmdir -pv Project/src/main/utils; ls

@@ -1,0 +1,7 @@
+Reference commands/procedures from the practical file. Run individually in an appropriate lab environment; review before execution.
+
+pwd; mkdir Project; mkdir -v Project/src Project/docs; mkdir -p Project/src/main/utils; ls -R Project
+
+cd Project; pwd; cd src/main; pwd; cd ..; pwd; cd -; cd /; pwd; cd ~; pwd
+
+mkdir -m 700 secret; ls -ld secret Project; rmdir -v secret; rmdir Project; rmdir -v Project/docs; rmdir -pv Project/src/main/utils; ls

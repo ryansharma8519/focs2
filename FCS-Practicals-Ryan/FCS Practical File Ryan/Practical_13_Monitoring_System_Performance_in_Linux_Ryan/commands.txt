@@ -1,0 +1,7 @@
+Reference commands/procedures from the practical file. Run individually in an appropriate lab environment; review before execution.
+
+uptime; cat /proc/loadavg; nproc; top -b -n 1 -w 92 | head -n 14
+
+vmstat 1 5; free -h
+
+df -h /; ps aux --sort=-%cpu | head -n 5 | cut -c1-92; ps -eo pid,ppid,%cpu,%mem,comm --sort=-%mem | head -n 5

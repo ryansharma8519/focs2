@@ -1,0 +1,53 @@
+Program 8:
+
+Title of program: Basic Linux Command-Line Operations and Command Help
+
+Aim: To learn and execute basic Linux command-line operations for file management, directory navigation, file viewing, and getting help about commands through the terminal.
+
+1. File Management
+
+A directory “labwork” was created and the commands touch, echo, cat, cp, mv and rm were used to create, write, read, copy, rename and delete files. The symbol > writes the output of a command into a file (overwriting it) and >> appends to the file.
+
+Command syntax / procedure:
+
+mkdir labwork; cd labwork; touch a.txt b.txt c.txt; echo "Linux is fun" > a.txt; echo "Learning commands" >> a.txt; cat a.txt; ls -l; cp a.txt d.txt; mv b.txt notes.txt; rm c.txt; ls
+
+2. Viewing and Searching
+
+• wc file : prints the number of lines, words and bytes.
+
+• head / tail : show the first / last lines of a file.
+
+• grep -n word file : searches a word in the file and shows the line numbers.
+
+• find . -name "*.txt" : searches files by name from the current directory.
+
+• sort file : prints the lines of the file in sorted order.
+
+Command syntax / procedure:
+
+wc a.txt; head -n 1 a.txt; tail -n 1 a.txt; grep -n Linux a.txt; find . -name '*.txt'; sort a.txt
+
+3. File Permissions
+
+The first column of ls -l shows the type and permissions of a file: three characters each for the user (owner), the group and others, as r (read), w (write) and x (execute). The command chmod changes them, either in numbers (600 = rw-------) or symbolically (u+x adds the execute permission for the user).
+
+Command syntax / procedure:
+
+ls -l a.txt; chmod 600 a.txt; ls -l a.txt; chmod u+x a.txt; ls -l a.txt
+
+4. Getting Help
+
+• command --help : shows a short usage summary of the command.
+
+• help command : help for the shell built-in commands such as cd.
+
+• man command : opens the full manual page of the command.
+
+• whatis command : gives a one-line description.
+
+• type command and which command : show whether a command is built-in, or where its program file is.
+
+Command syntax / procedure:
+
+ls --help | head -n 4; help cd | head -n 3; man ls | head -n 10; whatis pwd; type cd; which ls

@@ -1,0 +1,9 @@
+Reference commands/procedures from the practical file. Run individually in an appropriate lab environment; review before execution.
+
+mkdir remote; cd remote; git init --bare lab-repo.git; cd ~; git clone ~/remote/lab-repo.git mylab
+
+cd mylab; echo "# My Lab Repo" > README.md; git add README.md; git commit -m "Add README"; git branch -M main; git remote -v; git push -u origin main
+
+cd ~; git clone ~/remote/lab-repo.git friend; cd friend; echo "Added by a collaborator" >> README.md; git commit -am "Collaborator update"; git push
+
+cd ~/mylab; git fetch; git status -sb; git pull; cat README.md; git log --oneline

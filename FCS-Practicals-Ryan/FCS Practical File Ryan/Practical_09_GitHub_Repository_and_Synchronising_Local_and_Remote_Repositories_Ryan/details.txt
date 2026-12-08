@@ -1,0 +1,69 @@
+Program 9:
+
+Title of program: GitHub Repository and Synchronising Local and Remote Repositories
+
+Aim: To create and manage a GitHub repository and to synchronise the local and remote repositories using basic Git commands.
+
+1. Creating a Repository on GitHub
+
+GitHub is a web service that hosts remote Git repositories. The steps to create one are:
+
+• Sign in to github.com (or create a free account).
+
+• Click the + icon at the top right and choose New repository.
+
+• Enter a repository name (for example lab-repo), choose Public or Private, and click Create repository.
+
+• Copy the repository URL, which is of the form https://github.com/<username>/lab-repo.git.
+
+• For authentication, GitHub asks for a personal access token (instead of the password) when pushing over HTTPS.
+
+The Git commands used to synchronise are the same for any remote. For this demonstration a bare repository on the same computer, named lab-repo.git, was used as the “remote”, and its path was used in place of the GitHub URL. With GitHub, only the URL changes.
+
+2. Creating the Remote and Cloning it
+
+git init --bare
+
+It creates a repository without a working directory, which is used as a central (remote) repository.
+
+git clone url
+
+It makes a local copy of a remote repository, and sets the remote name “origin” automatically.
+
+Command syntax / procedure:
+
+mkdir remote; cd remote; git init --bare lab-repo.git; cd ~; git clone ~/remote/lab-repo.git mylab
+
+3. Pushing Local Commits to the Remote
+
+git remote -v
+
+It lists the remote repositories linked to the local one.
+
+git push -u origin main
+
+It uploads the commits of the local branch “main” to the remote “origin”. The option -u sets the upstream, so that later only “git push” and “git pull” are enough.
+
+Command syntax / procedure:
+
+cd mylab; echo "# My Lab Repo" > README.md; git add README.md; git commit -m "Add README"; git branch -M main; git remote -v; git push -u origin main
+
+4. Fetching and Pulling Changes
+
+To show the synchronisation, a second clone named “friend” (as a collaborator) was made, a line was added to README.md and pushed.
+
+Command syntax / procedure:
+
+cd ~; git clone ~/remote/lab-repo.git friend; cd friend; echo "Added by a collaborator" >> README.md; git commit -am "Collaborator update"; git push
+
+git fetch
+
+It downloads the new commits from the remote without changing the working files. “git status -sb” then shows that the local branch is behind (“behind 1”).
+
+git pull
+
+It fetches and merges the remote changes into the current branch. After the pull, the file README.md has the line added by the collaborator and the history shows both commits.
+
+Command syntax / procedure:
+
+cd ~/mylab; git fetch; git status -sb; git pull; cat README.md; git log --oneline

@@ -1,0 +1,13 @@
+Reference commands/procedures from the practical file. Run individually in an appropriate lab environment; review before execution.
+
+whoami; id; hostname; uname; uname -a; date; uptime; free -h
+
+hostname; uname -r; date +"%d-%m-%Y %H:%M:%S"; date +%A
+
+who; tty; cal
+
+help pwd | head -n 5; history | tail -n 6
+
+man date | head -n 12; sudo whoami
+
+clear; sudo reboot

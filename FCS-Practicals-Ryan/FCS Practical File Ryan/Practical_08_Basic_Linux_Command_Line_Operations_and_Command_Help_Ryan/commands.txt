@@ -1,0 +1,9 @@
+Reference commands/procedures from the practical file. Run individually in an appropriate lab environment; review before execution.
+
+mkdir labwork; cd labwork; touch a.txt b.txt c.txt; echo "Linux is fun" > a.txt; echo "Learning commands" >> a.txt; cat a.txt; ls -l; cp a.txt d.txt; mv b.txt notes.txt; rm c.txt; ls
+
+wc a.txt; head -n 1 a.txt; tail -n 1 a.txt; grep -n Linux a.txt; find . -name '*.txt'; sort a.txt
+
+ls -l a.txt; chmod 600 a.txt; ls -l a.txt; chmod u+x a.txt; ls -l a.txt
+
+ls --help | head -n 4; help cd | head -n 3; man ls | head -n 10; whatis pwd; type cd; which ls

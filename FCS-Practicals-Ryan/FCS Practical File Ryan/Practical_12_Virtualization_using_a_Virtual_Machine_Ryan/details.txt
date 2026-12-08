@@ -1,0 +1,53 @@
+Program 12:
+
+Title of program: Virtualization using a Virtual Machine
+
+Aim: To understand the concept of virtualization by creating and using a virtual machine in a virtualization environment.
+
+1. Virtualization
+
+Virtualization is the technique of creating a virtual version of the hardware, so that many operating systems can run on one physical computer. The software that creates and manages the virtual machines is called a hypervisor (virtual machine monitor). The computer on which it runs is the host and each virtual machine is a guest.
+
+Type | Description | Examples
+
+Type 1 (bare-metal) | Runs directly on the hardware, without a host operating system. Used in data centres. | VMware ESXi, Microsoft Hyper-V, KVM, Xen
+
+Type 2 (hosted) | Runs as an application on a host operating system. Used on personal computers. | Oracle VirtualBox, VMware Workstation
+
+The benefits are: better utilisation of hardware, isolation between machines, easy backup and cloning with snapshots, and a safe place to test software.
+
+2. Creating a Virtual Machine in VirtualBox
+
+Step1: New virtual machine
+
+Click New, enter the name, select the ISO image and choose the type Linux / Ubuntu (64-bit).
+
+Step2: Hardware
+
+Assign the base memory (4096 MB), the number of processors (2) and a virtual hard disk of 25 GB.
+
+Step3: Start and install
+
+Click Start, and install the guest operating system from the ISO file. After the installation, remove the ISO and restart the machine.
+
+Step4: Guest additions and snapshot
+
+Install the VirtualBox Guest Additions for the shared clipboard and a better screen resolution, and take a snapshot to save the state of the machine so that it can be restored later.
+
+Command syntax / procedure:
+
+New virtual machine; Hardware; Start and install; Guest additions and snapshot
+
+3. Using the Virtual Machine
+
+Inside the guest, the commands lscpu, free and df show the virtual hardware seen by the operating system. The line “Hypervisor vendor” and “Virtualization type” in lscpu show that the system is running as a virtual machine:
+
+Command syntax / procedure:
+
+lscpu | grep -E 'Architecture|^CPU\(s\)|Model name|Hypervisor|Virtualization type'; free -h; df -h /
+
+Command syntax / procedure:
+
+lsblk | head -n 6; nproc; uname -m
+
+Conclusion: A virtual machine behaves like a real computer with its own CPU, memory, disk and operating system, but these are provided by the hypervisor from the resources of the host.

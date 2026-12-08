@@ -1,0 +1,61 @@
+Program 10:
+
+Title of program: Cloud Computing Concepts: IaaS, PaaS, SaaS and Deployment Models
+
+Aim: To understand the basic concepts of cloud computing, including the cloud service models (IaaS, PaaS, SaaS) and the deployment models through hands-on activities.
+
+1. Cloud Computing
+
+Cloud computing is the delivery of computing resources such as servers, storage, databases, networking and software over the Internet, on demand and on a pay-as-you-use basis. Its main characteristics are: on-demand self-service, broad network access, resource pooling, rapid elasticity and measured service.
+
+2. Cloud Service Models
+
+• IaaS (Infrastructure as a Service): the provider gives virtual machines, storage and networks. The user manages the operating system, runtime and applications. Example: Amazon EC2, Google Compute Engine, Azure Virtual Machines.
+
+• PaaS (Platform as a Service): the provider gives a ready platform to develop, run and manage applications; the user manages only the application and data. Example: Google App Engine, Heroku, Azure App Service.
+
+• SaaS (Software as a Service): the complete software is used through a browser; the provider manages everything. Example: Gmail, Google Docs, Microsoft 365, Dropbox.
+
+The figure below shows who manages which layer in each model:
+
+Command syntax / procedure:
+
+IaaS: Amazon EC2, Google Compute Engine, Azure Virtual Machines; PaaS: Google App Engine, Heroku, Azure App Service; SaaS: Gmail, Google Docs, Microsoft 365, Dropbox
+
+3. Cloud Deployment Models
+
+Model | Description | Example
+
+Public cloud | Services are offered over the Internet to many customers by a provider, who owns the infrastructure. | AWS, Microsoft Azure, Google Cloud
+
+Private cloud | The infrastructure is used only by one organisation, hosted on-site or by a third party. | A company’s own data-centre cloud
+
+Hybrid cloud | A mix of private and public clouds, with data and applications moving between them. | Private database with public web front-end
+
+Community cloud | The infrastructure is shared by several organisations with common requirements. | Cloud shared by government departments
+
+Command syntax / procedure:
+
+Public cloud; Private cloud; Hybrid cloud; Community cloud
+
+4. Hands-on Activity: Classifying Cloud Services
+
+Some well-known services were studied and classified by service model:
+
+Service | Service model | What the user manages
+
+Gmail / Google Docs | SaaS | Only own data (mails, documents)
+
+Google App Engine | PaaS | Application code and data
+
+Amazon EC2 instance | IaaS | OS, runtime, applications and data
+
+Dropbox / Google Drive | SaaS | Files uploaded
+
+Heroku | PaaS | Application and its configuration
+
+Command syntax / procedure:
+
+Gmail / Google Docs: SaaS; Google App Engine: PaaS; Amazon EC2 instance: IaaS; Dropbox / Google Drive: SaaS; Heroku: PaaS
+
+Conclusion: The cloud service models differ in how much of the technology stack is managed by the customer; the deployment model decides who owns and uses the infrastructure.

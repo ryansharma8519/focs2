@@ -1,0 +1,9 @@
+Reference commands/procedures from the practical file. Run individually in an appropriate lab environment; review before execution.
+
+git --version; git config --global user.name "Ryan"; git config --global user.email "ryan@example.com"; git config --list | head -n 6
+
+mkdir myproject; cd myproject; git init; git status
+
+echo "Hello Git" > readme.txt; echo "print('hi')" > hello.py; git status; git add readme.txt; git status -s; git add .; git commit -m "Initial commit"
+
+echo "Second line" >> readme.txt; git diff; git add readme.txt; git commit -m "Update readme"; git log --oneline; git log -n 1

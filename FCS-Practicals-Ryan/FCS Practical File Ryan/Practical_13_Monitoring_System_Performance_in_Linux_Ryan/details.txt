@@ -1,0 +1,37 @@
+Program 13:
+
+Title of program: Monitoring System Performance in Linux
+
+Aim: To analyse computer system performance by monitoring the CPU utilisation, memory usage, disk activity and running processes using the Linux monitoring commands top, htop, vmstat, iostat and free.
+
+1. CPU Load and Running Processes: uptime and top
+
+The command uptime shows the load average of the last 1, 5 and 15 minutes; a load below the number of CPU cores (given by nproc) means that the system is not overloaded. The command top shows a live view of the processes. In the header, “Tasks” gives the counts of processes, “%Cpu(s)” gives the CPU time (us – user, sy – system, id – idle, wa – I/O wait), and “MiB Mem” gives the memory usage. The columns show PID, user, priority, memory and %CPU of each process. In top, the key q quits, k kills a process and M/P sort by memory/CPU. The option -b -n 1 prints one snapshot instead of the live screen:
+
+Command syntax / procedure:
+
+uptime; cat /proc/loadavg; nproc; top -b -n 1 -w 92 | head -n 14
+
+2. Memory and System Activity: vmstat and free
+
+The command vmstat 1 5 prints five reports at an interval of one second: processes (r, b), memory (swpd, free, buff, cache), swap (si, so), I/O (bi, bo), system (in – interrupts, cs – context switches) and CPU (us, sy, id, wa, st). The command free -h shows the memory and swap usage.
+
+Command syntax / procedure:
+
+vmstat 1 5; free -h
+
+3. Disk Usage and Process Listing: df and ps
+
+The command df -h shows the disk space used and available on each file system. The command ps aux --sort=-%cpu lists the processes with the highest CPU usage first, and ps -eo pid,ppid,%cpu,%mem,comm --sort=-%mem lists them by memory usage.
+
+Command syntax / procedure:
+
+df -h /; ps aux --sort=-%cpu | head -n 5 | cut -c1-92; ps -eo pid,ppid,%cpu,%mem,comm --sort=-%mem | head -n 5
+
+4. htop and iostat
+
+• htop is an interactive, colour version of top with bars for every CPU core and memory, and allows scrolling and killing the process with function keys. It is installed using sudo apt install htop and started with the command htop (F10 or q to quit).
+
+• iostat (from the package sysstat, installed using sudo apt install sysstat) reports the CPU utilisation and the disk activity. The command iostat -x 1 3 shows, for each disk, the reads and writes per second (r/s, w/s), the data rate (rkB/s, wkB/s) and the utilisation (%util). A %util close to 100 shows that the disk is the bottleneck.
+
+Conclusion: These commands help to find the bottleneck when the system becomes slow.

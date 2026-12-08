@@ -1,0 +1,49 @@
+Program 6:
+
+Title of program: Linux Memory Management Commands and System Calls
+
+Aim: To implement Linux memory management commands (free, vmstat) and the memory allocation system calls (malloc, sbrk), and to analyse how memory is allocated and used by running processes.
+
+1. Overview of Memory Management
+
+The memory manager of the operating system keeps track of which memory is free and which is in use, allocates memory to processes and takes it back when they finish. Linux uses virtual memory: each process has its own address space, which is mapped to physical RAM (and to swap space on disk) in fixed-size pages, normally 4 KB. The address space of a process has the text (code), data, heap, and stack segments. The heap grows upward when the process asks for memory with malloc() or sbrk().
+
+2. free command
+
+The command free shows the total, used, free, shared, buffer/cache and available memory of the system. The option -h shows human-readable units and -m shows the values in MB. The file /proc/meminfo holds the detailed information, which is read by free.
+
+Command syntax / procedure:
+
+free; free -h; free -m; grep -E 'MemTotal|MemFree|MemAvailable|SwapTotal' /proc/meminfo
+
+3. vmstat command
+
+The command vmstat reports virtual-memory statistics. When a delay and a count are given, as in vmstat 1 4, it prints four reports at an interval of one second. The important columns are: r (processes waiting to run), free (idle memory), si/so (memory swapped in/out per second), bi/bo (blocks received from/sent to disks), us, sy, id (percentage of CPU time in user, system and idle). The option -s prints a table of memory counters.
+
+Command syntax / procedure:
+
+vmstat; vmstat 1 4; vmstat -s | head -n 6
+
+4. Memory allocation using malloc()
+
+The function malloc(size) allocates a block of memory from the heap and returns its address (NULL if it fails), and free(ptr) returns it back. The program below allocates an array of five integers, fills it, prints it, and releases it.
+
+Command syntax / procedure:
+
+gcc malloc1.c -o malloc1; ./malloc1
+
+5. Memory allocation using sbrk()
+
+The system call sbrk(n) moves the “program break”, i.e. the end of the heap, by n bytes and returns the old break. sbrk(0) returns the current break. malloc() internally uses sbrk() (or mmap()) to get memory from the kernel. In the program below, the break moves up by 4096 bytes after sbrk(4096); a small malloc() is then served from the heap area.
+
+Command syntax / procedure:
+
+gcc sbrk1.c -o sbrk1; ./sbrk1
+
+6. Memory used by running processes
+
+The command ps -eo pid,vsz,rss,comm --sort=-rss lists the processes with the largest resident memory first. VSZ is the virtual memory size and RSS is the part that is currently in RAM. The memory of the current shell is read from /proc/self/status (VmSize and VmRSS).
+
+Command syntax / procedure:
+
+ps -eo pid,vsz,rss,comm --sort=-rss | head -n 6; cat /proc/self/status | grep -E "VmSize|VmRSS"

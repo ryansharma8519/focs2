@@ -1,0 +1,63 @@
+Program 7:
+
+Title of program: Basic Git Operations (Version Control)
+
+Aim: To understand the basic concepts of version control and perform the fundamental Git operations: repository creation, staging, committing and viewing the commit history.
+
+1. Version Control and Git
+
+Version control is a system that records the changes made to files over time, so that earlier versions can be recalled, changes can be compared, and many people can work on the same project. Git is a distributed version control system: every user has a full copy of the repository with its history. A file in Git is always in one of three areas: the working directory (modified), the staging area (staged with git add) and the repository (committed with git commit).
+
+2. Configuration
+
+git config
+
+It sets the user name and the e-mail, which are stored in every commit. The option --global applies the setting to all the repositories of the user.
+
+Command syntax / procedure:
+
+git --version; git config --global user.name "Ryan"; git config --global user.email "ryan@example.com"; git config --list | head -n 6
+
+3. Creating a Repository
+
+git init
+
+It creates a new empty repository (a hidden .git folder) in the current directory.
+
+git status
+
+It shows the state of the working directory and the staging area, for example which files are untracked.
+
+Command syntax / procedure:
+
+mkdir myproject; cd myproject; git init; git status
+
+4. Staging and Committing
+
+git add file
+
+It moves the changes of a file to the staging area. “git add .” stages all the files of the current directory.
+
+git commit -m "message"
+
+It saves the staged changes permanently in the repository as a commit with a message.
+
+In the example below, two files were created. With git status -s (short status), “A” means that the file is added to the staging area and “??” means that it is untracked. After git add . both files were committed together.
+
+Command syntax / procedure:
+
+echo "Hello Git" > readme.txt; echo "print('hi')" > hello.py; git status; git add readme.txt; git status -s; git add .; git commit -m "Initial commit"
+
+5. Viewing Changes and Commit History
+
+git diff
+
+It shows the changes made in the working directory that are not yet staged (lines starting with + are added and with − are removed).
+
+git log
+
+It shows the history of commits with the commit ID, author, date and message. The option --oneline gives one line per commit and -n 1 shows only the last commit.
+
+Command syntax / procedure:
+
+echo "Second line" >> readme.txt; git diff; git add readme.txt; git commit -m "Update readme"; git log --oneline; git log -n 1

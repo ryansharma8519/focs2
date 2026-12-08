@@ -1,0 +1,21 @@
+Reference commands/procedures from the practical file. Run individually in an appropriate lab environment; review before execution.
+
+cat /etc/os-release | head -n 4; uname -r; whoami; hostname
+
+sudo apt update; sudo apt upgrade; echo "alias ll='ls -alF'" >> ~/.bashrc; tail -n 2 ~/.bashrc; ll; echo $PS1
+
+sudo apt update; sudo apt install build-essential; gcc --version; gcc -v 2>&1 | tail -n 2
+
+nano File1.c
+
+ls; cat File1.c; gcc File1.c; ls; ./a.out; gcc File1.c -o hello; ./hello
+
+touch Time.txt; echo "Time stamping demo" > Time.txt; stat Time.txt; touch -a -t 202001150930.00 Time.txt; touch -m -t 202203201845.00 Time.txt; stat Time.txt
+
+ls -l Time.txt; ls -lu Time.txt; ls -lc Time.txt
+
+mkdir g4; cd g4; touch g4.txt; ls; cat g4.txt; nano g4.txt; cat g4.txt; ls -lu g4.txt; ls -l; ls -lc; stat g4.txt
+
+nano Makefile
+
+make; ./hello; make; touch File1.c; make; make clean; ls

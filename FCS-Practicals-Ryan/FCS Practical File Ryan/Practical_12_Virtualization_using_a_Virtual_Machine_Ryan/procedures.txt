@@ -1,0 +1,7 @@
+Reference commands/procedures from the practical file. Run individually in an appropriate lab environment; review before execution.
+
+New virtual machine; Hardware; Start and install; Guest additions and snapshot
+
+lscpu | grep -E 'Architecture|^CPU\(s\)|Model name|Hypervisor|Virtualization type'; free -h; df -h /
+
+lsblk | head -n 6; nproc; uname -m

@@ -1,0 +1,103 @@
+Program 1:
+
+Title of program: Installation & Configuration of Linux, GCC Compiler, Time Stamping and Makefile
+
+1. Installation of Linux (Ubuntu) in VirtualBox
+
+Linux is an open-source operating system. For this course Ubuntu 24.04 LTS is installed as a guest operating system inside Oracle VirtualBox, so that the main Windows system is not disturbed. The installation was done in the following steps:
+
+Step1: Create the virtual machine
+
+Open VirtualBox, click New, give the machine a name, select the Ubuntu ISO image, choose Type as Linux and Version as Ubuntu (64-bit). Allocate 4096 MB of RAM, 2 CPUs and a 25 GB virtual hard disk (VDI, dynamically allocated).
+
+Step2: Install Ubuntu
+
+Start the virtual machine and choose Try or Install Ubuntu. Select the language and keyboard layout, choose Normal installation, and select Erase disk and install Ubuntu (this only affects the virtual disk). Set the time zone and then create the user account: username ryan and computer name ryan-VirtualBox.
+
+Step3: Restart and verify
+
+When the installation completes, restart the machine, log in and open the terminal using Ctrl+Alt+T. The following commands show the operating system release, the kernel version, the current user and the host name:
+
+Command syntax / procedure:
+
+cat /etc/os-release | head -n 4; uname -r; whoami; hostname
+
+Here, the operating system is Ubuntu 24.04 LTS, the user is “ryan” and the host name is “ryan-VirtualBox”.
+
+2. Configuration & Customisation of Linux
+
+After installation the system is updated and customised as per our needs. The package list is updated with sudo apt update and the installed packages are upgraded with sudo apt upgrade. Some common customisations are given below:
+
+• Alias: a short name for a long command, for example alias ll=’ls -alF’. To make it permanent, it is written in the ~/.bashrc file.
+
+• Prompt (PS1): the variable PS1 decides how the prompt looks. The default prompt shows user@host:directory$ in colour.
+
+• Host name: can be changed using the command sudo hostnamectl set-hostname NewName.
+
+• Appearance and settings: wallpaper, dark/light theme, dock position and power settings are changed from Settings.
+
+In the below example, the alias “ll” is added to the .bashrc file, then “ll” is used to list all the files with details, and the value of PS1 is displayed.
+
+Command syntax / procedure:
+
+sudo apt update; sudo apt upgrade; echo "alias ll='ls -alF'" >> ~/.bashrc; tail -n 2 ~/.bashrc; ll; echo $PS1
+
+3. Installation of GCC on Linux
+
+GCC (GNU Compiler Collection) is used to compile C programs. It can be verified using gcc --version. If it is not installed, run sudo apt update and then sudo apt install build-essential, which installs gcc, g++ and make. After installation, verify it again with gcc --version; the option -v shows more detailed information:
+
+Command syntax / procedure:
+
+sudo apt update; sudo apt install build-essential; gcc --version; gcc -v 2>&1 | tail -n 2
+
+4. Introduction to GCC: Compilation and Execution of a Program
+
+Create a C program using the nano editor with the command nano File1.c, type the program, then press Ctrl+O, Enter to save and Ctrl+X to exit. The program is shown in the nano editor below:
+
+Command syntax / procedure:
+
+nano File1.c
+
+Now compile the program with gcc File1.c. The compiler creates a default executable file named “a.out”. The option -o can be used to give our own name to the output file. The program is executed using ./a.out (or ./hello):
+
+Command syntax / procedure:
+
+ls; cat File1.c; gcc File1.c; ls; ./a.out; gcc File1.c -o hello; ./hello
+
+The compilation passes through four stages: pre-processing, compilation (to assembly), assembling (to object code) and linking (to the final executable).
+
+5. Time Stamping
+
+Every file in Linux keeps three timestamps: Access (last time the file was read), Modify (last time the contents were changed) and Change (last time the metadata such as permissions or name was changed). All of them can be seen together using the stat command. The commands touch -a -t and touch -m -t set the access and modify times manually, in the format YYYYMMDDhhmm.ss.
+
+In the below example, after the stat command, the access time was set to 2020-01-15 09:30:00 and the modify time to 2022-03-20 18:45:00. The Change time was updated automatically to the current time, because changing a timestamp is itself a change to the file’s metadata.
+
+Command syntax / procedure:
+
+touch Time.txt; echo "Time stamping demo" > Time.txt; stat Time.txt; touch -a -t 202001150930.00 Time.txt; touch -m -t 202203201845.00 Time.txt; stat Time.txt
+
+The timestamps can also be viewed with ls: the option -l shows the modify time, -lu shows the access time and -lc shows the change time.
+
+Command syntax / procedure:
+
+ls -l Time.txt; ls -lu Time.txt; ls -lc Time.txt
+
+The same commands executed on the Ubuntu virtual machine for the file “g4.txt” are shown below. The folder “g4” was created with mkdir, the file with touch, and “hello g4” was written in it using nano:
+
+Command syntax / procedure:
+
+mkdir g4; cd g4; touch g4.txt; ls; cat g4.txt; nano g4.txt; cat g4.txt; ls -lu g4.txt; ls -l; ls -lc; stat g4.txt
+
+6. Automating the Execution using Makefile
+
+The make utility reads a file named “Makefile” and runs the commands needed to build the program. A rule has the form: target: dependencies, followed by a command line that starts with a TAB. make compiles again only if the source file is newer than the target, which saves time in large projects.
+
+Command syntax / procedure:
+
+nano Makefile
+
+Now run make to build the program. When it is run a second time, it says that the target is up to date. After the file File1.c is touched (modified), make builds it again. The command make clean removes the generated files.
+
+Command syntax / procedure:
+
+make; ./hello; make; touch File1.c; make; make clean; ls

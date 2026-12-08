@@ -1,0 +1,51 @@
+Program 5:
+
+Title of program: Process Management using fork(), exec() and wait()
+
+Aim: To write programs that create and manage processes using the system calls fork(), exec() and wait(), and to study the parent–child relationship and the process life cycle in Linux.
+
+1. Theory
+
+A process is a program in execution. Every process has a unique process ID (PID) and the PID of its parent (PPID). The life cycle of a process is: new → ready → running → waiting (blocked) → terminated.
+
+• fork() creates a new (child) process which is a copy of the calling (parent) process. It returns 0 in the child, the child’s PID in the parent, and −1 on failure.
+
+• exec() family (execl, execlp, execv, …) replaces the current process image with a new program. On success it never returns.
+
+• wait() makes the parent wait until a child terminates and collects its exit status, so that the child does not remain as a zombie process.
+
+• getpid() and getppid() return the PID of the process and of its parent.
+
+2. Program using fork()
+
+The program calls fork() and both the processes print their PID and their parent’s PID.
+
+The program is compiled with gcc and executed. The PPID of the child is the PID of the parent, which shows the parent–child relationship:
+
+Command syntax / procedure:
+
+ls; gcc fork1.c -o fork1; ./fork1
+
+3. Program using fork() and wait()
+
+The child sleeps for two seconds and exits with status 3. The parent calls wait() and then prints the exit status of the child using WEXITSTATUS.
+
+Command syntax / procedure:
+
+gcc wait1.c -o wait1; ./wait1
+
+4. Program using fork() and exec()
+
+The child replaces itself with the command “ls -l” using execlp(). The lines after execlp() are executed only if exec fails. The parent waits for the child to finish.
+
+Command syntax / procedure:
+
+gcc exec1.c -o exec1; ./exec1
+
+5. Viewing processes
+
+The command ps -f lists the processes of the current terminal with their PID and PPID. We can see that “ps” is a child of “bash”, so the shell is the parent of every command that we run. The option -o selects the columns to display, and STAT shows the state of the process (S – sleeping, R – running, Z – zombie).
+
+Command syntax / procedure:
+
+ps -f; ps -o pid,ppid,stat,cmd
